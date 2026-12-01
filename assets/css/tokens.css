@@ -1,0 +1,57 @@
+/* =========================================================
+   Tokens de diseño · «Cuaderno de bloques» (fase 1)
+   Paleta validada para daltonismo (validate_palette.js)
+   ========================================================= */
+:root {
+  /* Superficies y texto */
+  --paper: #F6F2EA;
+  --paper-2: #EFE9DD;
+  --card: #FFFDF8;
+  --ink: #1C1B19;
+  --muted: #5E5A52;
+  --line: #E2D9C8;
+  --dot: #DDD3C2;
+
+  /* Facetas: círculo, cuadrado, triángulo, arco */
+  --c1: #C8553D;  /* Pedagogía · terracota */
+  --c2: #D0962A;  /* Diseño instruccional · mostaza */
+  --c3: #3D5A99;  /* Localización · azul tinta */
+  --c4: #6A9A5A;  /* QA · verde salvia */
+  --soft: #6F8062;
+
+  /* Tipografía: Century Gothic en todo el sitio; Questrial como alternativa web */
+  --font: 'Century Gothic', CenturyGothic, AppleGothic, Questrial, sans-serif;
+  --fs-hero: clamp(2.6rem, 7vw, 5.2rem);
+  --fs-h2: clamp(1.9rem, 4.4vw, 3.2rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1.0625rem;
+  --fs-small: .875rem;
+
+  /* Espaciado y forma */
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-y: clamp(72px, 12vw, 140px);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 14px 34px rgba(28, 27, 25, .12);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --header-h: 68px;
+}
+
+/* Modo oscuro: solo cuando la persona lo pide con el botón (data-theme="dark") */
+:root[data-theme="dark"] {
+  --paper: #1A1917;
+  --paper-2: #211F1C;
+  --card: #23221F;
+  --ink: #F1ECE2;
+  --muted: #B3AC9F;
+  --line: #34312C;
+  --dot: #34312C;
+
+  --c1: #CC4A3C;
+  --c2: #BA9628;
+  --c3: #7D9BE0;
+  --c4: #6FA35F;
+  --soft: #9DB08F;
+  --shadow: 0 14px 34px rgba(0, 0, 0, .4);
+  color-scheme: dark;
+}

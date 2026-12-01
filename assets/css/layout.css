@@ -1,0 +1,80 @@
+/* =========================================================
+   Layout: contenedor, cabecera, secciones y pie
+   ========================================================= */
+.container { width: min(1160px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- Cabecera ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s, background-color .4s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); }
+.header-inner { height: var(--header-h); display: flex; align-items: center; gap: 24px; }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.brand-mark { position: relative; width: 26px; height: 22px; }
+.brand-mark .sh--circle { position: absolute; left: 0; top: 0; width: 15px; height: 15px; }
+.brand-mark .sh--square { position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; }
+
+.main-nav { position: relative; margin-left: auto; }
+.main-nav ul { display: flex; gap: 26px; }
+.main-nav a { display: block; padding: 8px 0; text-decoration: none; color: var(--muted); font-size: .95rem; transition: color .2s; }
+.main-nav a:hover, .main-nav a.is-active { color: var(--ink); }
+.main-nav a.is-active { font-weight: 700; }
+.nav-indicator {
+  position: absolute; bottom: 2px; left: 0; height: 3px; width: 0;
+  background: var(--c1); border-radius: 3px;
+  transition: left .4s var(--ease), width .4s var(--ease);
+}
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: transparent; position: relative; }
+.menu-toggle span[aria-hidden],
+.menu-toggle span[aria-hidden]::before,
+.menu-toggle span[aria-hidden]::after { position: absolute; left: 50%; width: 18px; height: 2px; background: var(--ink); translate: -50% 0; transition: .3s; }
+.menu-toggle span[aria-hidden] { top: 50%; }
+.menu-toggle span[aria-hidden]::before { content: ""; top: -6px; }
+.menu-toggle span[aria-hidden]::after { content: ""; top: 6px; }
+.menu-toggle[aria-expanded="true"] span[aria-hidden] { background: transparent; }
+.menu-toggle[aria-expanded="true"] span[aria-hidden]::before { top: 0; rotate: 45deg; }
+.menu-toggle[aria-expanded="true"] span[aria-hidden]::after { top: 0; rotate: -45deg; }
+
+/* ---------- Secciones ---------- */
+.section { padding-block: var(--section-y); position: relative; }
+.section--alt { background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+.section--dark { background: var(--ink); color: var(--paper); }
+.section--dark .lead, .section--dark .eyebrow { color: color-mix(in srgb, var(--paper) 75%, transparent); }
+
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin-bottom: 14px; }
+.section-title { font-size: var(--fs-h2); font-weight: 700; max-width: 22ch; }
+.section-title em { font-style: italic; color: var(--c1); }
+.lead { font-size: 1.15rem; color: var(--muted); margin-top: 16px; max-width: 60ch; }
+.sub-title { font-size: var(--fs-h3); margin: 64px 0 22px; }
+
+/* ---------- Pie ---------- */
+.site-footer { padding: 28px 0; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.to-top { text-decoration: none; }
+.to-top:hover { color: var(--ink); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .menu-toggle { display: inline-block; }
+  .main-nav {
+    position: fixed; inset: var(--header-h) 0 auto 0; margin: 0;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    padding: 8px var(--gutter) 20px;
+    translate: 0 -12px; opacity: 0; visibility: hidden; transition: .3s var(--ease);
+  }
+  .main-nav.is-open { translate: 0 0; opacity: 1; visibility: visible; }
+  .main-nav ul { flex-direction: column; gap: 0; }
+  .main-nav a { padding: 14px 0; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
+  .nav-indicator { display: none; }
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 420px) {
+  .brand { font-size: .95rem; }
+  .theme-toggle { padding-inline: 10px; }
+}
