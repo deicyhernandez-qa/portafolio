@@ -369,3 +369,7 @@
    la etiqueta más corta. Con flex-end el contenido se apoya en el borde
    superior y los cuatro números quedan a la misma altura. */
 .stat { justify-content: flex-end; }
+
+/* El enlace a la política va dentro de la banda invertida: hereda su color
+   y se subraya, porque ahí el azul de enlace no tendría contraste. */
+.campo-check a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
