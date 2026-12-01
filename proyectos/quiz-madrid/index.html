@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <meta name="description" content="Pon a prueba lo que sabes sobre Madrid con este quiz breve.">
+    <title>Madrid — Un quiz breve</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <nav aria-label="Volver al portafolio"><a class="volver-portafolio" href="../../index.html#portafolio" style="position:fixed;left:12px;top:12px;z-index:9999;font:600 14px/1 system-ui,sans-serif;background:#1C1B19;color:#F6F2EA;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Volver al portafolio</a></nav>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="Madrid, inicio">MADRID<span>.</span></a>
+      <p class="header-note">Un quiz breve</p>
+    </header>
+
+    <main id="app" class="app-shell">
+      <section id="welcome" class="screen welcome-screen" aria-labelledby="welcome-title">
+        <p class="eyebrow">CULTURA · HISTORIA · CIUDAD</p>
+        <h1 id="welcome-title">¿Cuánto sabes<br>de <span>Madrid</span>?</h1>
+        <p class="intro">Cinco preguntas para recorrer la ciudad. Elige una respuesta y descubre cómo te ha ido.</p>
+        <button id="start-button" class="button button-primary" type="button">
+          Pulsar para empezar <span aria-hidden="true">→</span>
+        </button>
+        <p class="welcome-footnote">5 preguntas <span aria-hidden="true">·</span> Sin límite de tiempo</p>
+      </section>
+
+      <section id="quiz" class="screen quiz-screen" aria-labelledby="question-title" hidden>
+        <div class="quiz-meta">
+          <p id="question-count" class="eyebrow"></p>
+          <p class="score-label">Puntos <span id="score">0</span></p>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Progreso del quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <span id="progress"></span>
+        </div>
+        <h1 id="question-title" class="question-title" tabindex="-1"></h1>
+        <div id="answers" class="answers" role="group" aria-labelledby="question-title"></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden>
+          <p id="feedback-message"></p>
+          <button id="continue-button" class="button button-primary" type="button">
+            Continuar <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="finish" class="screen finish-screen" aria-labelledby="finish-title" hidden>
+        <p class="eyebrow">RECORRIDO COMPLETADO</p>
+        <h1 id="finish-title" tabindex="-1">FIN<span>.</span></h1>
+        <p id="final-score" class="final-score"></p>
+        <p class="intro">Gracias por dar una vuelta por Madrid.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Una pequeña vuelta por la capital</span>
+      <span aria-hidden="true">MAD · ES</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+.lienzo {
+    position: relative;
+    width: 300px;
+    height: 280px;
+    background-color: rgb(128, 116, 235);
+    border-radius: 18px;
+    overflow: hidden;
+    touch-action: none;
+    margin-bottom: 20px;
+}
+
+.estrella {
+    position: absolute;
+    font-size: 55px;
+    line-height: 1;
+    cursor: pointer;
+}
+.marcador {
+    font-size: 35px;
+    font-weight: bold;
+    color:rgb(96, 148, 148)
+}
+/* Mejora: página centrada y botón de reinicio */
+body {
+    font-family: system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 24px 16px;
+}
+.reiniciar {
+    font: inherit;
+    font-size: 18px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 12px;
+    background-color: rgb(128, 116, 235);
+    color: #fff;
+    cursor: pointer;
+}

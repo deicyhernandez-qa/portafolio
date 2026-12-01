@@ -1,0 +1,143 @@
+/* ===== Variables de color ===== */
+:root {
+    --fondo-1: #0b0a1f;
+    --fondo-2: #1c1446;
+    --violeta: #8a5cf6;
+    --violeta-claro: #b79bff;
+    --rosa: #ff6ec7;
+    --texto: #ece9ff;
+    --texto-suave: #a9a3d1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ===== Página ===== */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 16px;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 20% 15%, rgba(138, 92, 246, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(255, 110, 199, 0.25), transparent 45%),
+        linear-gradient(160deg, var(--fondo-1), var(--fondo-2));
+    user-select: none;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--violeta-claro), var(--rosa));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 24px rgba(183, 155, 255, 0.35);
+}
+
+p {
+    margin: 4px 0 8px;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+/* ===== Lienzo (el espacio) ===== */
+.lienzo {
+    position: relative;
+    width: 300px;
+    height: 280px;
+    border-radius: 18px;
+    overflow: hidden;
+    touch-action: none;
+    margin-bottom: 8px;
+    border: 2px solid rgba(183, 155, 255, 0.5);
+    box-shadow:
+        0 0 0 6px rgba(138, 92, 246, 0.12),
+        0 12px 40px rgba(0, 0, 0, 0.55),
+        inset 0 0 40px rgba(138, 92, 246, 0.35);
+    /* estrellas dibujadas con gradientes */
+    background-color: #120c33;
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 80px 120px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 150px 60px, #ffe9a8, transparent),
+        radial-gradient(1px 1px at 220px 200px, #fff, transparent),
+        radial-gradient(2px 2px at 260px 40px, #c9b8ff, transparent),
+        radial-gradient(1px 1px at 120px 240px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 40px 190px, #ffd1ef, transparent),
+        radial-gradient(circle at 75% 80%, rgba(255, 110, 199, 0.25), transparent 40%),
+        radial-gradient(circle at 25% 20%, rgba(138, 92, 246, 0.4), transparent 50%);
+    background-size: 300px 280px;
+    animation: estrellas 30s linear infinite;
+}
+
+@keyframes estrellas {
+    from { background-position: 0 0; }
+    to   { background-position: 0 280px; }
+}
+
+/* ===== Cohete ===== */
+.cohete {
+    font-size: 55px;
+    line-height: 1;
+    cursor: pointer;
+    position: absolute;
+    transition: left 0.12s ease-out, top 0.12s ease-out;
+    filter: drop-shadow(0 0 10px rgba(255, 160, 80, 0.7));
+}
+
+/* ===== Controles en forma de cruceta ===== */
+body > div:last-child {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    grid-template-rows: repeat(3, 64px);
+    grid-template-areas:
+        ".    up    ."
+        "left .     right"
+        ".    down  .";
+    gap: 6px;
+}
+
+#arriba    { grid-area: up; }
+#izquierda { grid-area: left; }
+#derecha   { grid-area: right; }
+#abajo     { grid-area: down; }
+
+button {
+    font-size: 28px;
+    border: 1px solid rgba(183, 155, 255, 0.45);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #2a1f63, #1a1342);
+    color: var(--texto);
+    cursor: pointer;
+    box-shadow:
+        0 4px 0 #0e0a26,
+        0 6px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.08s, box-shadow 0.08s, background 0.2s;
+    touch-action: manipulation;
+}
+
+button:hover {
+    background: linear-gradient(145deg, #3a2b85, #241a5a);
+    border-color: var(--violeta-claro);
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 0 0 #0e0a26,
+        0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--rosa);
+    outline-offset: 3px;
+}

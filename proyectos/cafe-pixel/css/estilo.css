@@ -1,0 +1,238 @@
+/* Reinicio básico para que los elementos respeten el ancho total */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilos generales del cuerpo y tipografía */
+body {
+    margin: 0;
+    padding: 24px 16px 32px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: bisque;
+    color: rgb(87, 41, 9);
+}
+
+/* Limita el ancho de los bloques principales para centrar el contenido */
+header,
+nav,
+main,
+footer {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Estilo del banner principal con fondo oscuro y texto claro */
+header {
+    background-color: rgb(120, 39, 39);
+    color: antiquewhite;
+    text-align: center;
+    padding: 30px 20px;
+    border-top-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+/* Ajusta el tamaño del logo para pantallas pequeñas */
+header img {
+    display: block;
+    margin: 0 auto 10px;
+    width: min(90px, 35vw);
+    height: auto;
+}
+
+/* Tamaño adaptable del título principal */
+header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* Subtítulo del encabezado */
+header p {
+    margin: 10px 0 0;
+    font-size: 1rem;
+}
+
+/* Espaciado del bloque de navegación */
+nav {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+/* Menú horizontal en desktop */
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 30px;
+}
+
+/* Estilo de cada enlace del menú */
+.nav-menu a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: sandybrown;
+    color: #6B1F1F; /* Corrección QA: contraste AA (antes brown sobre sandybrown, 3:1) */
+    padding: 15px 18px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    min-width: 120px;
+}
+
+/* Efecto visual al pasar el mouse */
+.nav-menu a:hover {
+    background-color: coral;
+    color: #3B0F0F; /* Corrección QA: contraste AA sobre coral */
+}
+
+.menu-toggle-input {
+    display: none;
+}
+
+/* Botón hamburguesa oculto en desktop */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 12px;
+    background-color: sandybrown;
+    cursor: pointer;
+    margin: 0 auto 12px;
+}
+
+/* Líneas del icono de hamburguesa */
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    margin: 0 auto;
+    background-color: brown;
+    border-radius: 3px;
+}
+
+/* Organiza la sección principal en columnas verticales */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Estilo visual compartido para la carta, horario y pie de página */
+.carta,
+.horario,
+footer {
+    background-color: rgba(211, 144, 57, 0.767);
+    padding: 30px 20px;
+    border-radius: 30px;
+    color: #6B1F1F; /* Corrección QA: contraste AA (antes brown sobre sandybrown, 3:1) */
+}
+
+/* Ajusta la carta como bloque centrado */
+.carta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Lista de productos con estilo visual y alineación */
+.carta ol {
+    width: min(100%, 420px);
+    text-align: left;
+    margin: 0 0 20px;
+    padding-left: 0;
+}
+
+/* Cada producto de la carta */
+.carta li {
+    margin: 12px 0;
+    color: rgb(87, 41, 9);
+    background-color: bisque;
+    padding: 15px;
+    border-radius: 20px;
+    list-style-position: inside;
+}
+
+/* Imagen del café con tamaño responsivo */
+.carta img {
+    display: block;
+    width: min(100%, 300px);
+    height: auto;
+    border-radius: 20px;
+}
+
+/* Sección del horario con fondo destacado */
+.horario {
+    background-color: rgb(235, 94, 94);
+}
+
+/* Pie de página con fondo oscuro */
+footer {
+    background-color: rgb(122, 70, 70);
+    color: antiquewhite;
+    margin-top: 20px;
+}
+
+/* Enlaces del footer */
+footer a {
+    color: antiquewhite;
+}
+
+/* Adaptación para pantallas pequeñas: activa el menú hamburguesa */
+@media (max-width: 600px) {
+    body {
+        padding: 16px 12px 28px;
+    }
+
+    header,
+    .carta,
+    .horario,
+    footer {
+        border-radius: 20px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .menu-toggle-input:checked + .menu-toggle + .nav-menu {
+        display: flex;
+    }
+
+    .nav-menu a {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .carta,
+    .horario,
+    footer {
+        padding: 22px 14px;
+    }
+
+    .carta ol {
+        width: 100%;
+    }
+
+    .carta li {
+        margin: 10px 0;
+        padding: 12px;
+    }
+}
+
+
+/* Corrección QA: contraste AA del texto del horario sobre el fondo coral */
+.horario p { color: #2A0A0A; }
