@@ -27,6 +27,7 @@ function tarjeta(p) {
 
 export function portafolio() {
   const lista = $('#proyectos'), filtros = $('#filtros'), estado = $('#resultado-filtro');
+  if (!lista || !filtros || !estado) return;
   lista.innerHTML = PROYECTOS.map(tarjeta).join('');
 
   const opciones = [['todos', 'Todos', null], ...Object.entries(CATEGORIAS).map(([id, c]) => [id, c.nombre, c.forma])];

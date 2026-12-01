@@ -1,15 +1,19 @@
 // Animaciones aprobadas en la fase 2: titular localizado, bloques, cifras y línea de tiempo
 import { $, $$, reduceMotion, wait, onVisible } from './utils.js';
 
-// 1 · El titular se «localiza»: EN → FR → PT → IT → ES
+// 1 · El titular recorre las exigencias del material: enseña → incluye → acompaña → funciona
 export async function titularLocalizado() {
   const hero = $('.hero');
   const word = $('.loc-word'), text = $('.loc-text'), lang = $('.loc-lang');
+  if (!hero) return;
   $$('.kicker li').forEach((li, i) => { li.style.transitionDelay = `${i * 0.15}s`; });
   requestAnimationFrame(() => hero.classList.add('is-ready'));
+  if (!word || !text || !lang) return;
   if (reduceMotion()) { word.classList.add('is-done'); return; }
 
-  const secuencia = [['build', 'EN'], ['construire', 'FR'], ['construir', 'PT'], ['costruire', 'IT'], ['construir', 'ES']];
+  // El titular recorre lo que un material didactico debe hacer y aterriza en
+  // «funciona · QA», que es la tesis del negocio: material verificado, no supuesto.
+  const secuencia = [['enseña', 'PEDAGOGÍA'], ['incluye', 'DUA'], ['acompaña', 'AULA'], ['funciona', 'QA']];
 
   // Corrección QA (Lighthouse CLS): se reserva el ancho de la palabra más larga
   // para que el cambio de idioma no desplace el resto del titular ni la página.
@@ -40,6 +44,7 @@ export async function titularLocalizado() {
 export function bloquesInteractivos() {
   const zona = $('.hero');
   const bloques = $$('.block');
+  if (!zona || !bloques.length) return;
   if (reduceMotion() || !matchMedia('(pointer: fine)').matches) return;
   zona.addEventListener('pointermove', e => {
     const r = zona.getBoundingClientRect();
@@ -70,6 +75,7 @@ export function cifras() {
 // 4 · Línea de tiempo que se dibuja; los hitos aparecen en orden
 export function lineaDeTiempo() {
   const tl = $('#linea-tiempo');
+  if (!tl) return;
   $$('.milestone', tl).forEach((m, i) => { m.style.transitionDelay = `${0.2 + i * 0.35}s`; });
   onVisible(tl, el => el.classList.add('is-visible'), 0.15);
 }
