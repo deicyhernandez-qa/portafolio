@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitud recibida · Soportes Educativos</title>
+  <meta name="description" content="Hemos recibido tu solicitud. Te responderemos al correo que nos dejaste.">
+  <meta name="theme-color" content="#F6F2EA">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/logo-se.png">
+
+  <!-- Respeta el tema que la persona eligió en el sitio -->
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('tema') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/empresa.css">
+  <style>
+    /* Página de una sola idea: el mensaje centrado y nada más que distraiga. */
+    .recibido {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(24px, 6vw, 64px);
+    }
+    .recibido-caja {
+      max-width: 34rem;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+      align-items: center;
+    }
+    .recibido-caja img { width: auto; height: 56px; }
+    .recibido-caja h1 { font-size: var(--fs-h2); font-weight: 700; margin: 0; text-wrap: balance; }
+    .recibido-caja p { margin: 0; color: var(--muted); }
+    .recibido-caja .acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <main class="recibido">
+    <div class="recibido-caja">
+      <img src="assets/img/logo-se.png" alt="Soportes Educativos" width="154" height="132" decoding="async">
+      <h1>Recibimos tu solicitud</h1>
+      <p>Gracias por escribirnos. Te responderemos al correo que nos dejaste, normalmente dentro de los dos días hábiles siguientes.</p>
+      <p>Si tu necesidad es urgente o quieres añadir algo, puedes responder directamente a ese correo cuando te llegue.</p>
+      <div class="acciones">
+        <a class="btn btn--solid" href="/">Volver al inicio <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/#materiales">Ver los materiales</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
