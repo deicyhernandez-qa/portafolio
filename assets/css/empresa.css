@@ -173,25 +173,29 @@
    fondo blanco incrustado, así que sobre una ficha oscura cada uno
    arrastraría su propio recuadro claro. El blanco fijo es lo que hace que
    la fila se lea como un conjunto y no como ocho parches sueltos. */
+/* Altura fija, no aspect-ratio con rejilla. Esa combinación dejaba la fila
+   dimensionada por la propia imagen, asi que el 100% de la imagen dependía
+   de la imagen misma: el porcentaje no resolvía, la imagen se quedaba a su
+   tamaño real y overflow: hidden le cortaba el pie. Con una altura definida
+   el max-height de dentro sí tiene contra qué calcularse. */
 .cliente {
   background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  padding: 18px 20px;
-  aspect-ratio: 3 / 2;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  padding: 14px 18px;
+  height: 7.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* La imagen ocupa toda la ficha y es object-fit quien encaja el dibujo
-   dentro sin recortarlo. Con max-height: 100% no basta: el porcentaje no
-   siempre resuelve sobre un elemento de rejilla, la imagen conservaba su
-   altura real y overflow: hidden le cortaba la parte de abajo. */
+/* El logo se encoge hasta caber entero, nunca se estira: estas imágenes
+   vienen de un montaje de 951 px y ampliarlas solo las emborrona. */
 .cliente img {
-  width: 100%;
-  height: 100%;
   max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
