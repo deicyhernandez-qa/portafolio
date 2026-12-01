@@ -361,3 +361,11 @@
    lo dejaba más angosto que la fila de tarjetas de abajo y el bloque se
    veía desalineado. Se suelta para que ocupe el ancho del contenedor. */
 .lead { max-width: none; }
+
+/* ---------- Alinear las cifras entre sí ----------
+   .stats es una rejilla, así que todas las tarjetas se estiran a la altura
+   de la fila. Dentro, .stat usa column-reverse, y en ese eje el inicio está
+   abajo: el hueco sobrante caía arriba y hundía el número de la tarjeta con
+   la etiqueta más corta. Con flex-end el contenido se apoya en el borde
+   superior y los cuatro números quedan a la misma altura. */
+.stat { justify-content: flex-end; }
