@@ -159,22 +159,31 @@
   margin: 36px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 16px;
 }
 
+/* La ficha es blanca en los dos temas, y es deliberado: los logos traen su
+   fondo blanco incrustado, así que sobre una ficha oscura cada uno
+   arrastraría su propio recuadro claro. El blanco fijo es lo que hace que
+   la fila se lea como un conjunto y no como ocho parches sueltos. */
 .cliente {
-  background: var(--card);
+  background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  padding: 20px 18px;
-  min-height: 5.5rem;
+  padding: 18px 20px;
+  aspect-ratio: 3 / 2;
   display: grid;
   place-items: center;
-  text-align: center;
-  font-weight: 700;
-  line-height: 1.35;
-  text-wrap: balance;
+  overflow: hidden;
+}
+
+.cliente img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 /* ---------- Contacto ---------- */
