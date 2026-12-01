@@ -284,3 +284,52 @@
 /* .contact-links trae 40px de margen superior pensados para otro contexto;
    dentro de la columna lateral el espaciado lo da el gap del contenedor. */
 .contacto-aparte .contact-links { margin-top: 0; }
+
+/* ---------- Párrafos justificados ----------
+   El texto se alinea a ambos lados para que llene el ancho de su caja.
+
+   La partición silábica va de la mano y no es opcional: justificar sin
+   partir deja huecos enormes entre palabras en las columnas angostas de
+   las tarjetas. El navegador parte bien porque la página declara lang="es".
+   Los límites evitan el otro extremo, una escalera de guiones al margen. */
+.hero-sub,
+.lead,
+.prose p,
+.producto-texto p,
+.material-cuerpo p,
+.garantia p,
+.facet p,
+.milestone p,
+.project-desc {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+
+/* La última línea de un párrafo justificado se queda corta por definición;
+   dejarla a la izquierda es lo correcto y evita el estiramiento final. */
+.hero-sub,
+.lead,
+.prose p,
+.producto-texto p,
+.material-cuerpo p,
+.garantia p,
+.facet p,
+.milestone p,
+.project-desc { text-align-last: start; }
+
+/* En pantallas muy estrechas la caja no da para justificar sin que se note:
+   con menos de unos 28 caracteres por línea, alinear a la izquierda se lee mejor. */
+@media (max-width: 26rem) {
+  .hero-sub,
+  .lead,
+  .prose p,
+  .producto-texto p,
+  .material-cuerpo p,
+  .garantia p,
+  .facet p,
+  .milestone p,
+  .project-desc { text-align: left; hyphens: manual; }
+}
