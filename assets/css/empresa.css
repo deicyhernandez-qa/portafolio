@@ -333,3 +333,9 @@
   .milestone p,
   .project-desc { text-align: left; hyphens: manual; }
 }
+
+/* ---------- Ancho de los párrafos guía ----------
+   .lead venía limitado a 60ch, pensado para una lectura cómoda, pero eso
+   lo dejaba más angosto que la fila de tarjetas de abajo y el bloque se
+   veía desalineado. Se suelta para que ocupe el ancho del contenedor. */
+.lead { max-width: none; }
