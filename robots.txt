@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.soporteseducativos.com/sitemap.xml
+
+# El rescate del sitio anterior es material de trabajo, no contenido publicado
+Disallow: /contenido-anterior/
