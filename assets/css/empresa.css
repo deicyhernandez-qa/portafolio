@@ -159,8 +159,14 @@
   margin: 36px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+/* Son ocho: con cuatro columnas quedan dos filas llenas. Con auto-fit salían
+   cinco y tres, y la fila coja se leía como si faltara algo. */
+@media (min-width: 46rem) {
+  .clientes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* La ficha es blanca en los dos temas, y es deliberado: los logos traen su
@@ -178,11 +184,14 @@
   overflow: hidden;
 }
 
+/* La imagen ocupa toda la ficha y es object-fit quien encaja el dibujo
+   dentro sin recortarlo. Con max-height: 100% no basta: el porcentaje no
+   siempre resuelve sobre un elemento de rejilla, la imagen conservaba su
+   altura real y overflow: hidden le cortaba la parte de abajo. */
 .cliente img {
+  width: 100%;
+  height: 100%;
   max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
   object-fit: contain;
 }
 
